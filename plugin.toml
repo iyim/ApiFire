@@ -1,0 +1,41 @@
+id = "iyim.apifire"
+name = "ApiFire"
+version = "0.1.0"
+description = "Scan Spring endpoints from Java Maven projects, send HTTP requests, and manage environments (global library with per-project override)."
+authors = ["iyim"]
+homepage = "https://github.com/iyim/ApiFire"
+license = "Apache-2.0"
+categories = ["tools", "frameworks"]
+icon = "icons/apifire.svg"
+engines.openidea = "^1.19"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:api", "on-command:*", "on-event:files-changed", "on-language:java"]
+
+[capabilities]
+required = ["project.read", "storage", "events"]
+optional = ["clipboard", "process:curl", "net:localhost", "net:127.0.0.1"]
+
+[[contributes.views]]
+id = "api"
+title = "ApiFire"
+icon = "icons/apifire.svg"
+location = "right"
+web = "web/index.html"
+
+[[contributes.commands]]
+id = "open"
+title = "ApiFire: Open"
+category = "ApiFire"
+
+[[contributes.commands]]
+id = "open-endpoint"
+title = "ApiFire: Debug Endpoint"
+category = "ApiFire"
+
+[[contributes.providers]]
+kinds = ["gutter-actions"]
+languages = ["java"]
+
+[[contributes.markerIcons]]
+id = "api-arrow"
+icon = "icons/api-arrow.svg"
