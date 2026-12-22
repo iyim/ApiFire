@@ -179,7 +179,7 @@ function buildTree(list: Endpoint[]): FolderNode[] {
 
 /**
  * Apipost/IDEA style: fold the module's leading package chain (the segments
- * every controller of the module shares, e.g. com.nslink.equipapp.modules)
+ * every controller of the module shares, e.g. com.example.equipapp.modules)
  * into one folder; the branches below it stay separate folders.
  */
 function compactModule(node: FolderNode): FolderNode {

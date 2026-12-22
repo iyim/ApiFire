@@ -414,7 +414,7 @@ curl.exe -sS -o <tmpbody> -D <tmphead> -w "{\"time\":%{time_total}}" -X <METHOD>
 - **项目覆盖**：每个项目可以：
   1. 覆盖某个全局环境的字段（改 baseUrl / 加项目专属 Header / 改变量值），不改动全局定义；
   2. 新建项目专属环境（不出现在其它项目）；
-  3. 选择当前激活环境（按项目记录 key：`postapi.active.<projectHash>`）。
+  3. 选择当前激活环境（按项目记录在 `apifire.envs.project.<projectHash>` 文档的 `active` 字段）。
 - **合并规则**（按环境 `id` 对齐，项目优先）：
   - `baseUrl / headers / variables` 按字段覆盖：项目里非空字段覆盖全局同名字段，未设置的沿用全局；
   - 项目专属环境与合并后的全局环境一起出现在下拉里，项目专属带 `项目` 标记，覆盖过的带 `已覆盖` 标记；

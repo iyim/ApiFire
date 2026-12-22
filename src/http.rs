@@ -401,7 +401,7 @@ pub fn send(req: &SendRequest) -> Result<SendResponse, String> {
                     let host = target.as_ref().map(|t| t.host.as_str()).unwrap_or("该主机");
                     let mut lines = vec![if is_socket_blocked(&e) {
                         format!(
-                            "fetch 被本机网络策略拦截（WSAEACCES 10013）：openidea.exe 的套接字访问被拒绝，常见于终端安全软件（如 ZtsmEnt / 无边界安全系统防护）或 Windows 防火墙拦截 IDE 出站连接。已改用 curl（独立进程）发送；把 openidea.exe 加入放行/信任规则后 fetch 可直接使用。"
+                            "fetch 被本机网络策略拦截（WSAEACCES 10013）：openidea.exe 的套接字访问被拒绝，常见于企业终端安全软件（如无边界安全系统防护）或 Windows 防火墙拦截 IDE 出站连接。已改用 curl（独立进程）发送；把 openidea.exe 加入放行/信任规则后 fetch 可直接使用。"
                         )
                     } else {
                         format!(
@@ -491,7 +491,7 @@ fn explain_fetch(message: &str, target: Option<&Target>) -> String {
     let at = where_target(target);
     if is_socket_blocked(message) || message.contains("访问套接字") {
         return format!(
-            "fetch 无法连接 {at}：本机网络策略/安全软件阻止了 openidea.exe 的套接字访问（WSAEACCES 10013，例如 ZtsmEnt / 无边界安全系统防护或防火墙）。把 openidea.exe 加入放行规则，或改用 curl 发送。原始信息：{message}"
+            "fetch 无法连接 {at}：本机网络策略/安全软件阻止了 openidea.exe 的套接字访问（WSAEACCES 10013，例如企业终端安全软件 / 无边界安全系统防护或防火墙）。把 openidea.exe 加入放行规则，或改用 curl 发送。原始信息：{message}"
         );
     }
     if lower.contains("connection refused") || lower.contains("10061") || message.contains("积极拒绝") {
@@ -600,7 +600,7 @@ mod tests {
 
     #[test]
     fn recognizes_firewall_blocked_sockets() {
-        let t = parse_target("https://nslink-uat.sany.com.cn:443/gateway/x");
+        let t = parse_target("https://uat.example.com:443/gateway/x");
         let msg = "error sending request: client error (Connect): tcp connect error: 以一种访问权限不允许的方式做了一个访问套接字的尝试。 (os error 10013)";
         assert!(is_socket_blocked(msg));
         let out = explain_fetch(msg, t.as_ref());
