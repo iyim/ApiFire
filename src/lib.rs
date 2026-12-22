@@ -28,7 +28,7 @@ const VIEW: &str = "api";
 const MIN_FLUSH: Duration = Duration::from_secs(1);
 
 #[derive(Default)]
-pub struct PostApi {
+pub struct ApiFire {
     /// project root -> scan index (persistent, incrementally updated).
     index: HashMap<String, scan::Index>,
     /// project root -> Java paths changed since the last flush.
@@ -66,7 +66,7 @@ fn root_of(ctx: &Invocation) -> Option<String> {
     ctx.project().and_then(|p| p.root().ok())
 }
 
-impl PostApi {
+impl ApiFire {
     fn send_tagged(&self, mut v: Value) {
         if let Some(tag) = &self.tag {
             v["reqId"] = json!(tag);
@@ -336,7 +336,7 @@ impl PostApi {
     }
 }
 
-impl Plugin for PostApi {
+impl Plugin for ApiFire {
     fn activate(&mut self, _ctx: &Context) -> Result<(), Error> {
         // Filter on the host so it wakes us only for files that matter, and let
         // it debounce bursts. handle_events still re-checks paths as a second
@@ -409,7 +409,7 @@ impl Plugin for PostApi {
     }
 }
 
-impl Views for PostApi {
+impl Views for ApiFire {
     fn render(&mut self, view: &str, _viewport: Option<Viewport>, _ctx: &Invocation) -> Result<View, Error> {
         if view != VIEW {
             return Err(Error::NotFound(view.into()));
@@ -538,7 +538,7 @@ impl Views for PostApi {
     }
 }
 
-impl LanguageFeatures for PostApi {
+impl LanguageFeatures for ApiFire {
     /// Left-gutter green arrow on every Spring mapping method.
     fn gutter_actions(&mut self, doc: &Document) -> Vec<GutterAction> {
         if !(doc.path.ends_with(".java") || doc.language == "java") {
@@ -577,7 +577,7 @@ impl LanguageFeatures for PostApi {
     }
 }
 
-register_plugin!(PostApi, views, language_features);
+register_plugin!(ApiFire, views, language_features);
 
 #[cfg(test)]
 mod tests {
@@ -607,7 +607,7 @@ public class DemoController {
             version: 1,
             text: text.into(),
         };
-        let actions = PostApi::default().gutter_actions(&doc);
+        let actions = ApiFire::default().gutter_actions(&doc);
         assert_eq!(actions.len(), 3, "{actions:#?}");
         for a in &actions {
             assert_eq!(a.command, "open-endpoint");
@@ -619,7 +619,7 @@ public class DemoController {
         assert!(actions.iter().any(|a| a.tooltip.contains(" a")));
         assert!(actions.iter().any(|a| a.tooltip.contains(" c")));
         assert!(actions.iter().all(|a| !a.tooltip.contains("helper")));
-        let none = PostApi::default().gutter_actions(&Document {
+        let none = ApiFire::default().gutter_actions(&Document {
             path: "/proj/Plain.java".into(),
             language: "java".into(),
             version: 1,

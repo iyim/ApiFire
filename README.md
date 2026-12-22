@@ -5,7 +5,6 @@
 - 平台：OpenIDEA 0.1.56，插件 API 1.19（SDK `v0.1.56`）
 - 插件 id：`iyim.apifire`
 - 工具窗：右侧 **ApiFire**
-- 设计文档：[DESIGN.md](./DESIGN.md)
 
 ## 目录
 
@@ -55,7 +54,7 @@ openidea-plugin link .          # 开发用：挂进 IDE；重启 IDE / 打开 �
    - 编辑器只有一种明确的保存目标：在哪里打开就保存到哪里（「保存到：本项目」或「保存到：全局库」），不再同时提供两个保存按钮；覆盖是整份替换，只影响当前项目，不修改全局环境；删除和恢复全局都有二次确认。
    - **项目变量**：「本项目」页签顶部可配置每行一个 `name=value` 的项目变量（保存在当前项目，随项目切换）。可用于环境 Base URL、公共 Header、环境变量值，以及请求 URL / Query / Header / Cookie / Body 中的 `{{name}}` 占位符；同名时项目变量优先于环境变量，未定义的占位符保持原样（发送时如 URL 仍有未解析变量会直接提示）。
       - 典型网关场景：全局 UAT 环境 Base URL 写 `https://uat.example.com/gateway/{{projectPath}}/`，每个项目在「项目变量」里只写 `projectPath=myapp`（以及其他项目各自的路径前缀）；全局 Header / 变量只需维护一份。内置的本地环境仍保持 `http://localhost:8080/`，不引用 `projectPath`，并按项目 Spring 配置自动调整端口/context-path。
-6. 界面布局对齐 Apipost 参考：上方接口树（模块 › 包 › Controller › 接口，**默认全部折叠**，搜索时自动展开匹配项），下方请求编辑区（Header / Query / Path / Body / Cookie / Response 标签），中间分隔条可拖动；**单击接口填充面板，双击接口跳到源码**；路径和请求体使用打包进插件的 JetBrains Mono 字体；
+6. 界面布局：上方接口树（模块 › 包 › Controller › 接口，**默认全部折叠**，搜索时自动展开匹配项），下方请求编辑区（Header / Query / Path / Body / Cookie / Response 标签），中间分隔条可拖动；**单击接口填充面板，双击接口跳到源码**；路径和请求体使用打包进插件的 JetBrains Mono 字体；
 7. 多项目：面板会定期向后端同步当前窗口所属的项目根目录，切换项目/窗口后自动重新扫描并刷新接口树；扫描索引按项目根目录分开保存。文件变更只做**增量更新**：`files-changed` 事件只按路径过滤并记录脏文件（不扫描），随后由面板的周期同步合并触发一次限频 flush——只重新解析改动过的 `.java` 文件，`pom.xml` 变化只重算模块归属，Spring 配置变化只刷新本地环境地址。DTO / 枚举 / 父类等类型声明有跨事件复用的内存缓存，并维护「类型 → 引用它的 Controller」反向依赖：改 DTO 或父类时只重算受影响的接口的 Body 示例，绝不全量重读项目；
 8. 源码编辑器的 Spring 映射方法左侧有红色箭头（gutter-actions，Java；插件自带 `icons/api-arrow.svg` 红色 SVG，通过 `[[contributes.markerIcons]]` 声明）：点击会打开 ApiFire 面板，自动展开并定位到该接口，同时在下方填充发送面板（命令 `ApiFire: Debug Endpoint`，由 `gutter_actions` 按当前文档内容即时解析注解）。接口列表为紧凑行高且不可框选文字，双击仍跳源码。
 

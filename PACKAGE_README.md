@@ -19,7 +19,7 @@
 - `icons/`：插件图标与源码行内箭头图标
 - `plugin.toml`：插件清单
 - `Cargo.toml` / `Cargo.lock`：Rust 依赖
-- `README.md` / `DESIGN.md`：功能说明与设计文档
+- `README.md`：功能说明
 
 压缩包不包含 `target/` 和 `web-src/node_modules/`。
 
